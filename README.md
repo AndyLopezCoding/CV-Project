@@ -3,14 +3,15 @@
 **Andy Lopez and Eliseo Marinez**  
 Computer Vision — CSCI 3240U
 
-Two Python notebooks for detecting motion in recorded videos and live webcam feeds using classical computer vision. No machine learning is used.
+This project uses classical computer vision to detect motion in recorded videos and live webcam feeds. Two notebooks implement the detectors, and a third benchmarks them on the same recorded clips.
 
 ## Implementations
 
-| Notebook | Method | Display |
+| Notebook | Method | Results |
 |---|---|---|
-| `Motion_Detection_Baseline.ipynb` | Consecutive frame differences | Bounding boxes and a binary motion mask |
-| `Motion_Detection_Optical_Flow.ipynb` | Pyramidal Lucas–Kanade optical flow | Motion arrows and a separate movement view |
+| [Motion_Detection_Baseline.ipynb](Motion_Detection_Baseline.ipynb) | Consecutive frame differences | Bounding boxes, a binary motion mask, and heatmaps for recorded clips |
+| [Motion_Detection_Optical_Flow.ipynb](Motion_Detection_Optical_Flow.ipynb) | Pyramidal Lucas–Kanade optical flow | Motion arrows and a separate movement view |
+| [Motion_Detection_Comparison.ipynb](Motion_Detection_Comparison.ipynb) | Both methods on the same frame pairs | Processing speed, flagged frame counts, and detection scores when labels are supplied |
 
 ### Frame-Difference Baseline
 
@@ -29,22 +30,37 @@ The implementation uses image gradients, bilinear interpolation, least squares, 
 - OpenCV
 - NumPy
 - Matplotlib
+- pandas for the comparison notebook
+- Git LFS for the video files
 
-Install the packages:
+Install the Python packages.
 
 ```bash
-pip install opencv-python numpy matplotlib
+pip install opencv-python numpy matplotlib pandas
+```
+
+After installing Git LFS, run these commands from the project folder to download the input and output videos.
+
+```bash
+git lfs install --local
+git lfs pull
 ```
 
 ## Running the Notebooks
 
 ### Recorded Video
 
-Run sections **1-4** in either notebook to process the MP4s in `VIDEOS/`. To run specific clips, edit `video_paths` in the setup cell.
+Run sections **1–4** in the baseline or optical flow notebook to process the MP4s in `VIDEOS/`. To run specific clips, edit `video_paths` in the setup cell.
 
-Each clip saves its own `<clip>_motion.avi` under `motion_outputs/baseline/` or `motion_outputs/optical_flow/`.
+Each clip saves its own `<clip>_motion.avi` under `motion_outputs/baseline/` or `motion_outputs/optical_flow/`. Rerunning the recorded-video section replaces the corresponding AVI files.
+
+Section **4** of the baseline notebook displays a motion heatmap below each clip's preview. It overlays the first frame and shows the percentage of consecutive frame pairs where each pixel appeared in the cleaned motion mask. Read the color bar for each clip.
 
 The optical-flow notebook uses more sensitive recorded settings for `BusyHighway.mp4` and `Leaves.mp4` and draws their arrows at five times the measured displacement.
+
+### Comparing the Methods
+
+Run sections **1–5** of the comparison notebook to compare processing FPS, median time per frame pair, and how many pairs each method flags as motion. The default uses up to 180 frames per clip. Set `MAX_FRAMES` to `None` to process whole clips. To calculate detection scores, supply verified `motion` and `still` frame ranges in the setup cell.
 
 ### Live Webcam
 
