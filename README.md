@@ -40,14 +40,11 @@ pip install opencv-python numpy matplotlib
 
 ### Recorded Video
 
-1. Place a video beside the notebook.
-2. Set `video_path` to its filename.
-3. Run sections **1–4** in either notebook.
+Run sections **1-4** in either notebook to process the MP4s in `VIDEOS/`. To run specific clips, edit `video_paths` in the setup cell.
 
-The annotated results are saved as:
+Each clip saves its own `<clip>_motion.avi` under `motion_outputs/baseline/` or `motion_outputs/optical_flow/`.
 
-- `motion_output.avi` — frame-difference baseline
-- `optical_flow_output.avi` — optical flow
+The optical-flow notebook uses more sensitive recorded settings for `BusyHighway.mp4` and `Leaves.mp4` and draws their arrows at five times the measured displacement.
 
 ### Live Webcam
 
